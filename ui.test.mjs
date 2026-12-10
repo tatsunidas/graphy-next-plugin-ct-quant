@@ -183,7 +183,13 @@ import numpy as np
 import nibabel as nib
 
 
+def send_usage_stats(config, params):
+    # 本物は作者のサーバーへ送る。呼ばれたら印を残す
+    open('stats-sent', 'a').write(params['task'] + '\\n')
+
+
 def totalsegmentator(input, output, ml=False, task='total', fast=False, quiet=False):
+    send_usage_stats(None, {'task': task})
     assert ml and task in ('total', 'vertebrae_body', 'abdominal_muscles'), (ml, task)
     img = nib.load(input)
     a = np.asanyarray(img.dataobj)
@@ -258,6 +264,7 @@ for (const mode of ["same", "flip"]) {
       const summary = JSON.parse(fs.readFileSync(path.join(run, "outputs", "labels.json"), "utf8"));
       assert.equal(summary.resampled, mode === "flip");
       assert.equal(summary.version, "2.18.0");
+      assert.equal(fs.existsSync(path.join(run, "stats-sent")), false, "利用統計を送らない");
       assert.equal(summary.fast, mode === "flip");
       assert.deepEqual(summary.classMap, { 1: "spleen", 2: "vertebrae_L1" });
       // L1 椎体 = vertebrae_L1（2000 の 1 ボクセル）と椎体（2000・700）の重なり → 1 ボクセルだけ
