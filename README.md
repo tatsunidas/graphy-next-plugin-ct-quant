@@ -35,6 +35,7 @@ GRAPHY-Next の 2D ビューアから、CT のシリーズを [TotalSegmentator]
 ## 計算機の上でしていること
 
 - 本体が匿名化して作った npz を NIfTI にし、`totalsegmentator(..., ml=True, task='total')` を新しい Python のプロセスで実行します。
+- TotalSegmentator が既定で行う利用統計の送信は、このプラグインからの実行では止めています。
 - GPU が無ければ止めます（CPU だと 1 例に数十分かかるため）。CT 以外のシリーズでも止めます。
 - Colab 以外（自分で立てた Jupyter）では、パッケージを入れずに名前を示して止めます。
 - 結果のラベルを元の格子に戻して返します（向きが違えば最近傍で取り直す）。
